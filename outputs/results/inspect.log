@@ -1,0 +1,10 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|                                                                                                                               | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|███████████████████████▊                                                                                               | 1/5 [00:01<00:05,  1.37s/it]Loading checkpoint shards:  40%|███████████████████████████████████████████████▌                                                                       | 2/5 [00:02<00:04,  1.42s/it]Loading checkpoint shards:  60%|███████████████████████████████████████████████████████████████████████▍                                               | 3/5 [00:04<00:02,  1.47s/it]Loading checkpoint shards:  80%|███████████████████████████████████████████████████████████████████████████████████████████████▏                       | 4/5 [00:05<00:01,  1.48s/it]Loading checkpoint shards: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 5/5 [00:06<00:00,  1.19s/it]Loading checkpoint shards: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 5/5 [00:06<00:00,  1.30s/it]
+model.visual type: Qwen2_5_VisionTransformerPretrainedModel
+model.visual top-level modules:
+  patch_embed
+  rotary_pos_emb
+  blocks
+  merger
+visual forward returned: Tensor
+shape: (256, 3584) dtype: torch.bfloat16

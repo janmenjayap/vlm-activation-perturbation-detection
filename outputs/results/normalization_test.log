@@ -1,0 +1,12 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|                                                                                                                               | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|███████████████████████▊                                                                                               | 1/5 [00:01<00:05,  1.26s/it]Loading checkpoint shards:  40%|███████████████████████████████████████████████▌                                                                       | 2/5 [00:02<00:03,  1.29s/it]Loading checkpoint shards:  60%|███████████████████████████████████████████████████████████████████████▍                                               | 3/5 [00:04<00:02,  1.35s/it]Loading checkpoint shards:  80%|███████████████████████████████████████████████████████████████████████████████████████████████▏                       | 4/5 [00:05<00:01,  1.33s/it]Loading checkpoint shards: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 5/5 [00:05<00:00,  1.03s/it]Loading checkpoint shards: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 5/5 [00:05<00:00,  1.16s/it]
+Layer-0 input residual stream statistics (N=8 paired images):
+  clean   |x|_mean: 0.6252 ± 0.0494
+  alpha=2 |x|_mean: 1.2497 ± 0.0989
+  paired diff:      +0.6245 ± 0.0494
+  clean   std:      0.9477
+  alpha=2 std:      1.8955
+  paired diff:      +0.9477
+  relative mean diff: 99.9%
+  relative std  diff: 100.0%
+VERDICT: post-projector activations differ -> RMSNorm/projector absorption claim is NOT supported; rescale invisibility must have a different explanation.
