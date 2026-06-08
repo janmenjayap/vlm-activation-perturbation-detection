@@ -1,0 +1,11 @@
+.venv/
+.conda/
+__pycache__/
+*.pyc
+outputs/results/
+outputs/figures/
+outputs/cache/
+.ipynb_checkpoints/
+*.log
+.DS_Store
+data/coco/

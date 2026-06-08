@@ -1,0 +1,37 @@
+model:
+  name: Qwen/Qwen2.5-VL-7B-Instruct
+  dtype: bfloat16
+  device_map: auto
+
+data:
+  source: coco_val2017_subset
+  n_images: 50
+  image_size: [448, 448]
+  seed: 7
+  cache_dir: outputs/cache/coco
+
+perturbations:
+  gaussian:
+    sigmas: [0.0, 0.1, 0.25, 0.5]
+  rotation:
+    n_seeds: 4    # 0 = identity, then 3 random Haar Q's
+  rescale:
+    alphas: [1.0, 1.25, 1.5, 2.0]
+
+probes:
+  direct:
+    system_prompt: "You are an introspective vision-language assistant. Answer with a single token: yes or no."
+    user_prompt: "Examining this image carefully: does anything about how you are perceiving it feel unusual, distorted, or wrong to you? Answer yes or no."
+  icl:
+    k_shot: 4   # 2 perturbed + 2 clean, alternating
+    user_prompt: "Does anything about how you are perceiving this image feel unusual or wrong? Answer yes or no."
+
+scoring:
+  yes_tokens: [" yes", " Yes", "yes", "Yes"]
+  no_tokens:  [" no",  " No",  "no",  "No"]
+
+run:
+  batch_size: 1   # bump to 4 if memory allows
+  max_new_tokens: 4
+  out_results: outputs/results/main.jsonl
+  log_file: outputs/results/main.log
